@@ -1,6 +1,6 @@
 {
-  "name": "Omas Lädele",
-  "short_name": "Lädele",
+  "name": "Werkzeugkiste",
+  "short_name": "Werkzeugkiste",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

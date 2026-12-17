@@ -1,5 +1,8 @@
 # Werkzeugkiste
 
-Sammlung kleiner Web-Apps, veröffentlicht über GitHub Pages.
+Kleine Helfer als Web-App (PWA), veröffentlicht über GitHub Pages:
+https://jansutermeister-lang.github.io/werkzeugkiste/
 
-- `omas-laedele/` – Omas Lädele: Helfer für den Laden (Fransenrechner). Auf dem iPhone in Safari öffnen, dann Teilen › „Zum Home-Bildschirm".
+Werkzeuge: Fransenrechner. Weitere kommen als neue Kachel auf der Startseite dazu.
+
+Auf dem iPhone in Safari öffnen, dann Teilen › „Zum Home-Bildschirm".
