@@ -20,18 +20,8 @@ body {
   font-size: 18px;
   color: var(--ink);
   background: var(--bg);
+  padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
-}
-
-/* bunte Fransen-Borte oben */
-.fringe-band {
-  height: calc(14px + env(safe-area-inset-top));
-  background:
-    repeating-linear-gradient(90deg,
-      #d1343a 0 12px, #e2a92b 12px 24px, #2e9b5b 24px 36px, #2f5fd0 36px 48px, #7d3fb8 48px 60px);
-  -webkit-mask: linear-gradient(#000 calc(100% - 10px), transparent);
-          mask: linear-gradient(#000 calc(100% - 10px), transparent);
-  position: sticky; top: 0; z-index: 10;
 }
 
 .view { max-width: 560px; margin: 0 auto; padding: 8px 16px 28px; }
