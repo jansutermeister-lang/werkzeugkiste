@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omas Lädele</title>
+<meta name="theme-color" content="#7a2e4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lädele">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fringe-band" aria-hidden="true"></div>
+
+<!-- ===== Startseite ===== -->
+<main id="view-home" class="view">
+  <header class="hero">
+    <p class="hero-kicker">Willkommen im</p>
+    <h1>Omas Lädele</h1>
+    <p class="hero-sub">Deine kleinen Helfer für den Laden</p>
+  </header>
+
+  <nav class="tiles">
+    <a class="tile tile-fransen" href="#fransen">
+      <span class="tile-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="22" rx="4" fill="currentColor" opacity=".9"/><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><line x1="15" y1="32" x2="15" y2="56"/><line x1="23" y1="32" x2="23" y2="52"/><line x1="31" y1="32" x2="31" y2="57"/><line x1="39" y1="32" x2="39" y2="52"/><line x1="47" y1="32" x2="47" y2="56"/></g></svg>
+      </span>
+      <span class="tile-text">
+        <strong>Fransenrechner</strong>
+        <small>Fadenlänge, Wicklungen und Lochabstände</small>
+      </span>
+      <span class="tile-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <div class="tile tile-soon" aria-disabled="true">
+      <span class="tile-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="20"/><line x1="32" y1="22" x2="32" y2="42"/><line x1="22" y1="32" x2="42" y2="32"/></g></svg>
+      </span>
+      <span class="tile-text">
+        <strong>Bald mehr …</strong>
+        <small>Hier kommen weitere Helfer dazu</small>
+      </span>
+    </div>
+  </nav>
+
+  <footer class="foot">Mit Liebe gemacht ♥</footer>
+</main>
+
+<!-- ===== Fransenrechner ===== -->
+<main id="view-fransen" class="view" hidden>
+  <header class="topbar">
+    <a href="#" class="back" aria-label="Zurück zur Startseite">‹ Start</a>
+    <h2>Fransenrechner</h2>
+  </header>
+
+  <section class="card">
+    <h3><span class="num">1</span>Wickler</h3>
+    <label class="field">
+      <span>Umfang des Wicklers</span>
+      <span class="input-wrap"><input id="umfang" inputmode="decimal" autocomplete="off"><em>cm</em></span>
+    </label>
+  </section>
+
+  <section class="card">
+    <h3><span class="num">2</span>Faden &amp; Stoff</h3>
+    <label class="field">
+      <span>Länge eines Fadens</span>
+      <span class="input-wrap"><input id="fadenlaenge" inputmode="decimal" autocomplete="off"><em>cm</em></span>
+    </label>
+    <label class="field">
+      <span>Seitenlänge des Quadrats</span>
+      <span class="input-wrap"><input id="seite" inputmode="decimal" autocomplete="off"><em>cm</em></span>
+    </label>
+    <p class="hint">Fransen an allen 4 Seiten, die Ecken bleiben frei.</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="num">3</span>Abstand zwischen den Löchern</h3>
+    <div class="seg" id="abstand" role="radiogroup">
+      <button type="button" data-v="1">1 cm</button>
+      <button type="button" data-v="1.5">1,5 cm</button>
+      <button type="button" data-v="2">2 cm</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3><span class="num">4</span>Fäden pro Loch</h3>
+    <div class="stepper big" data-target="proLoch">
+      <button type="button" class="minus" aria-label="weniger">−</button>
+      <output id="proLochOut">10</output>
+      <button type="button" class="plus" aria-label="mehr">+</button>
+    </div>
+    <p class="hint center">Alle Fäden zusammen, die in ein Loch kommen.</p>
+  </section>
+
+  <section class="card">
+    <h3><span class="num">5</span>Farben</h3>
+    <div class="seg" id="farbenAnzahl" role="radiogroup">
+      <button type="button" data-v="1">1 Farbe</button>
+      <button type="button" data-v="2">2 Farben</button>
+      <button type="button" data-v="3">3 Farben</button>
+    </div>
+    <div id="verteilung"></div>
+  </section>
+
+  <section class="card result" id="ergebnis" aria-live="polite"></section>
+
+  <section class="card" id="lochkarte">
+    <h3>Lochpositionen zum Abpausen</h3>
+    <p class="hint">Maßband an die Ecke anlegen und bei diesen Zentimetern ein Loch setzen. Gilt für jede der 4 Seiten.</p>
+    <div id="positionen" class="positions"></div>
+  </section>
+
+  <footer class="foot">Alle Eingaben werden auf dem Handy gemerkt.</footer>
+</main>
+
+<template id="tpl-farbe">
+  <div class="farbe">
+    <button type="button" class="swatch" aria-label="Farbe wählen"></button>
+    <span class="farbe-name"></span>
+    <div class="stepper">
+      <button type="button" class="minus" aria-label="weniger">−</button>
+      <output></output>
+      <button type="button" class="plus" aria-label="mehr">+</button>
+    </div>
+  </div>
+</template>
+
+<script src="fransen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
