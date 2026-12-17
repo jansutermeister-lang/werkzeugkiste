@@ -117,6 +117,17 @@
   <footer class="foot">Alle Eingaben werden auf dem Handy gemerkt.</footer>
 </main>
 
+<div id="farbblatt" class="blatt-hinter" hidden>
+  <div class="blatt" role="dialog" aria-modal="true" aria-labelledby="farbblatt-titel">
+    <div class="blatt-kopf">
+      <h3 id="farbblatt-titel">Farbe wählen</h3>
+      <button type="button" class="blatt-zu" aria-label="Schließen">✕</button>
+    </div>
+    <div class="farbkopf"><span></span><small>hell</small><small>mittel</small><small>dunkel</small></div>
+    <div id="farbgitter"></div>
+  </div>
+</div>
+
 <template id="tpl-farbe">
   <div class="farbe">
     <button type="button" class="swatch" aria-label="Farbe wählen"></button>

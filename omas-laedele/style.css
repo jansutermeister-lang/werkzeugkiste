@@ -164,3 +164,36 @@ body {
 }
 .pos small { font-weight: 500; color: var(--muted); font-size: 12px; }
 .pos.corner { background: transparent; border: 2px dashed var(--line); color: var(--muted); font-size: 14px; align-content: center; }
+
+.farbe-name { cursor: pointer; }
+
+/* Farbtabelle */
+.blatt-hinter {
+  position: fixed; inset: 0; z-index: 50; background: rgba(43, 29, 36, 0);
+  display: flex; align-items: flex-end; justify-content: center; transition: background .2s;
+}
+.blatt-hinter.offen { background: rgba(43, 29, 36, .45); }
+.blatt {
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--bg); border-radius: 26px 26px 0 0;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  transform: translateY(100%); transition: transform .22s ease;
+}
+.blatt-hinter.offen .blatt { transform: none; }
+.blatt-kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.blatt-kopf h3 { margin: 0; font-size: 21px; }
+.blatt-zu { border: 0; background: var(--soft); width: 40px; height: 40px; border-radius: 50%; font-size: 18px; color: var(--ink); }
+.farbkopf, .farbzeile { display: grid; grid-template-columns: 64px repeat(3, 1fr); align-items: center; gap: 6px; }
+.farbkopf small { text-align: center; color: var(--muted); font-size: 13px; }
+.farbzeile { padding: 4px 0; border-top: 1px solid var(--line); }
+.farbton { font-weight: 700; font-size: 15px; color: var(--muted); }
+.farbfeld {
+  border: 0; background: transparent; display: grid; justify-items: center; gap: 3px;
+  padding: 6px 2px; border-radius: 14px; font: inherit; color: var(--ink);
+}
+.farbfeld i {
+  width: 46px; height: 46px; border-radius: 50%; display: block;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.12);
+}
+.farbfeld small { font-size: 12px; }
+.farbfeld.on { background: #fff; box-shadow: 0 0 0 3px var(--brand); }

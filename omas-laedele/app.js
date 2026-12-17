@@ -13,27 +13,32 @@
   route();
 
   // ---------- Fransenrechner ----------
-  const PALETTE = [
-    { name: 'Rot', hex: '#d1343a' },
-    { name: 'Blau', hex: '#2f5fd0' },
-    { name: 'Gold', hex: '#e2a92b' },
-    { name: 'Grün', hex: '#2e9b5b' },
-    { name: 'Lila', hex: '#7d3fb8' },
-    { name: 'Orange', hex: '#ee7a22' },
-    { name: 'Rosa', hex: '#ec6fa6' },
-    { name: 'Weiß', hex: '#f7f3ea' },
-    { name: 'Schwarz', hex: '#2a2526' },
-    { name: 'Silber', hex: '#a9adb5' },
+  // Farbtabelle: je Farbton hell, mittel, dunkel
+  const FARBTABELLE = [
+    ['Rot', [['Hellrot', '#f08a8a'], ['Rot', '#d1343a'], ['Dunkelrot', '#8e1f26']]],
+    ['Orange', [['Apricot', '#f6b98a'], ['Orange', '#ee7a22'], ['Rostrot', '#b3501a']]],
+    ['Gelb', [['Hellgelb', '#fbe58a'], ['Gelb', '#f2c81f'], ['Senf', '#b8921a']]],
+    ['Grün', [['Hellgrün', '#a6dc9a'], ['Grün', '#2e9b5b'], ['Dunkelgrün', '#1d5e37']]],
+    ['Türkis', [['Mint', '#9fe0d6'], ['Türkis', '#1aa6a0'], ['Petrol', '#126466']]],
+    ['Blau', [['Hellblau', '#9cc3f2'], ['Blau', '#2f5fd0'], ['Dunkelblau', '#1d2f78']]],
+    ['Lila', [['Flieder', '#c9a8e6'], ['Lila', '#7d3fb8'], ['Aubergine', '#4b1f6e']]],
+    ['Pink', [['Rosa', '#f5b3cf'], ['Pink', '#e0458b'], ['Beere', '#8f1f55']]],
+    ['Braun', [['Beige', '#e6d2b0'], ['Hellbraun', '#a9713d'], ['Braun', '#5e3a1e']]],
+    ['Grau', [['Weiß', '#ffffff'], ['Grau', '#9a9a9a'], ['Schwarz', '#222222']]],
+    ['Glanz', [['Creme', '#f7f0dc'], ['Gold', '#d4a72c'], ['Silber', '#b8bcc4']]],
   ];
+  const farbe = (name, hex) => ({ name, hex });
 
   const STORE = 'oma-fransen-v1';
   const defaults = {
     umfang: 40, fadenlaenge: 40, seite: 50, abstand: 1.5,
-    proLoch: 10, anzahlFarben: 2, teil: [5, 5], farbIdx: [0, 1, 2],
+    proLoch: 10, anzahlFarben: 2, teil: [5, 5], farben: [farbe('Rot', '#d1343a'), farbe('Blau', '#2f5fd0'), farbe('Gelb', '#f2c81f')],
   };
   let s;
   try { s = Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORE) || '{}')); }
   catch (e) { s = Object.assign({}, defaults); }
+  if (!Array.isArray(s.farben) || s.farben.length < 3) s.farben = defaults.farben;
+  delete s.farbIdx;
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {} };
 
   const $ = (id) => document.getElementById(id);
@@ -116,14 +121,13 @@
     const a = anteile();
     for (let i = 0; i < s.anzahlFarben; i++) {
       const row = $('tpl-farbe').content.firstElementChild.cloneNode(true);
-      const farbe = PALETTE[s.farbIdx[i] % PALETTE.length];
+      const f = s.farben[i];
       const sw = row.querySelector('.swatch');
-      sw.style.background = farbe.hex;
-      sw.addEventListener('click', () => {
-        s.farbIdx[i] = (s.farbIdx[i] + 1) % PALETTE.length;
-        save(); zeichneFarben(); rechne();
-      });
-      row.querySelector('.farbe-name').textContent = farbe.name;
+      sw.style.background = f.hex;
+      sw.addEventListener('click', () => farbTabelle(i));
+      const nameEl = row.querySelector('.farbe-name');
+      nameEl.textContent = f.name;
+      nameEl.addEventListener('click', () => farbTabelle(i));
       const st = row.querySelector('.stepper');
       row.querySelector('output').textContent = a[i];
       const letzte = i === s.anzahlFarben - 1;
@@ -154,15 +158,53 @@
     if (s.anzahlFarben > 1) {
       const p = document.createElement('p');
       p.className = 'hint';
-      p.textContent = 'Auf den Farbpunkt tippen, um die Farbe zu wechseln. Mit + und − verschiebst du das Verhältnis, die letzte Farbe nimmt den Rest.';
+      p.textContent = 'Auf die Farbe tippen, um sie aus der Farbtabelle zu wählen. Mit + und − verschiebst du das Verhältnis, die letzte Farbe nimmt den Rest.';
       box.appendChild(p);
     } else {
       const p = document.createElement('p');
       p.className = 'hint';
-      p.textContent = 'Auf den Farbpunkt tippen, um die Farbe zu wechseln.';
+      p.textContent = 'Auf die Farbe tippen, um sie aus der Farbtabelle zu wählen.';
       box.appendChild(p);
     }
   }
+
+  // Farbtabelle als Blatt von unten
+  function farbTabelle(i) {
+    const sheet = $('farbblatt');
+    $('farbblatt-titel').textContent = `Farbe ${i + 1} wählen`;
+    const grid = $('farbgitter');
+    grid.innerHTML = '';
+    FARBTABELLE.forEach(([ton, stufen]) => {
+      const zeile = document.createElement('div');
+      zeile.className = 'farbzeile';
+      const label = document.createElement('span');
+      label.className = 'farbton';
+      label.textContent = ton;
+      zeile.appendChild(label);
+      stufen.forEach(([name, hex]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'farbfeld' + (s.farben[i].hex === hex ? ' on' : '');
+        b.innerHTML = `<i style="background:${hex}"></i><small>${name}</small>`;
+        b.addEventListener('click', () => {
+          s.farben[i] = farbe(name, hex);
+          save(); schliessen(); zeichneFarben(); rechne();
+        });
+        zeile.appendChild(b);
+      });
+      grid.appendChild(zeile);
+    });
+    sheet.hidden = false;
+    requestAnimationFrame(() => sheet.classList.add('offen'));
+  }
+  function schliessen() {
+    const sheet = $('farbblatt');
+    sheet.classList.remove('offen');
+    setTimeout(() => (sheet.hidden = true), 220);
+  }
+  $('farbblatt').addEventListener('click', (e) => {
+    if (e.target.id === 'farbblatt' || e.target.closest('.blatt-zu')) schliessen();
+  });
 
   function rechne() {
     $('proLochOut').textContent = s.proLoch;
@@ -192,7 +234,7 @@
     let html = '<h3>Das brauchst du</h3>';
     r.proFarbe.forEach((f, i) => {
       if (f.anzahl <= 0) return;
-      const farbe = PALETTE[s.farbIdx[i] % PALETTE.length];
+      const farbe = s.farben[i];
       html += `
         <div class="res">
           <div class="res-head"><i style="background:${farbe.hex}"></i><b>${farbe.name}</b>
