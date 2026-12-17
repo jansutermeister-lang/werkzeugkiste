@@ -1,6 +1,6 @@
 // Speichert die App auf dem Handy, damit sie auch ohne Internet läuft.
-const CACHE = 'werkzeugkiste-v2';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'fransen.js', 'manifest.webmanifest',
+const CACHE = 'werkzeugkiste-v3';
+const FILES = ['./', 'index.html', 'style.css?v=7', 'app.js?v=7', 'fransen.js?v=7', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
